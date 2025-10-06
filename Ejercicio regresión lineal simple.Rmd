@@ -1,0 +1,71 @@
+---
+title: "Ejercicio regresión lineal simple"
+output: word_document
+date: "`r Sys.Date()`"
+---
+
+1. Indicar la hipótesis de trabajo, hipótesis estadísticas y la ecuación del modelo de regresión lineal simple.
+
+HT: La sintomatología depresiva predice un menor bienestar social en adultas y adultos jóvenes voluntarios de Lima.
+
+Variable predictora (X): Sintomatología depresiva	
+Variable criterio (Y): Bienestar social
+
+    H0: 	β = 0,
+    H1: 	β < 0
+
+Ecuación del modelo de regresión lineal simple:
+
+Bienestar social = *B*0 + *B*sintomatología depresiva ± ε , con *B* < 0
+
+```{r}
+library(haven)
+ARS <- read_sav("Base de datos análisis de correlación.sav")
+```
+
+2. Evaluar posible relación entre las variables con diagrama de dispersión.
+```{r}
+library(ggplot2)
+ggplot(ARS) +
+  aes(x = Depresión, y = Bienestar_social) +
+  geom_point(colour = "#228b22") +
+  theme_minimal()
+```
+
+Describir lo que se observa en el gráfico.
+
+3. Evaluar la correlación entre variables.
+	H0: *r*xy = 0,
+	H1: *r*xy < 0.
+
+Primero se analiza la normalidad de las distribuciones de variables con la prueba Shapiro-Wilk para seleccionar el coeficiente de correlación pertinente.
+
+	H0: La distribución de depresión es normal.
+	H1: La distribución de depresión no es normal.
+	
+	H0: La distribución de BS es normal.
+	H1: La distribución de BS no es normal.
+	
+```{r}
+shapiro.test(ARS$Depresión)
+shapiro.test(ARS$Bienestar_social)
+```
+
+Redactar los resultados de la prueba SW.
+
+Análisis de correlación.
+```{r}
+options(scipen=9999)
+cor.test(ARS$Depresión, ARS$Bienestar_social,  method = "pearson")
+```
+
+Redactar los resultados del análisis de correlación.
+
+4. Estimar e interpretar indicadores de bondad de ajuste del modelo. 
+```{r}
+options(scipen=9999)
+Modelo1 <- lm(Bienestar_social ~ Depresión, data = ARS)
+summary(Modelo1)
+```
+
+Redactar los resultados del análisis de regresión lineal simple.
